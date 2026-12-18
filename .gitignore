@@ -1,0 +1,17 @@
+# Claude Code internal files
+.claude/
+
+# Node modules
+node_modules/
+
+# Test coverage
+coverage/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
