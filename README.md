@@ -49,7 +49,7 @@ Open the tool config panel to configure project settings.
 
 Install from GitHub:
 ```
-/plugin install tool-config --marketplace <owner>/<repo>
+/plugin install tool-config --marketplace kajalanS/toolkit-config
 ```
 
 Or manually by cloning the repo and running:
