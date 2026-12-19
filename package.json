@@ -1,6 +1,6 @@
 {
   "name": "toolkit-config",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "private": true,
   "type": "module",
   "description": "Dev tooling for the tool-config Claude Code plugin (typecheck only; the plugin itself has no dependencies)",

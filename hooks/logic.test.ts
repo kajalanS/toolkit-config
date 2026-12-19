@@ -21,10 +21,11 @@ const INSTALLED = [
 const NO_INLINE = INSTALLED.filter(i => !i.endsWith('@inline'))
 
 // ---- a small fake engine with Windows-style paths: enough for the plugin's file access and prompts
-type Fake = { $: any; files: Record<string, string>; toasts: string[] }
+type Fake = { $: any; files: Record<string, string>; toasts: string[]; opened: string[] }
 const fake = (files: Record<string, string>, root: string, answers: Record<string, string> = {}): Fake => {
   resetCaches()
   const toasts: string[] = []
+  const opened: string[] = []
   const kids = (dir: string) => {
     const seen = new Map<string, string>()
     for (const p of Object.keys(files)) {
@@ -47,12 +48,14 @@ const fake = (files: Record<string, string>, root: string, answers: Record<strin
     ui: {
       toast: (m: string) => { toasts.push(m) },
       invalidate: () => {},
+      open: async (o: { id: string }) => { opened.push(o.id); return { isPlaced: true } },
+      resolve: () => ({ Box: 'Box', Text: 'Text', Button: 'Button' }),
       ask: async (_q: string, o: { header?: string; options?: string[] }) => answers[o.header ?? ''] ?? o.options?.[0] ?? ''
     },
     process: { run: async () => ({}) },
     clock: { after: () => {} }
   }
-  return { $, files, toasts }
+  return { $, files, toasts, opened }
 }
 
 // ---- regressions in the original code
@@ -302,4 +305,64 @@ test('/tool-config-doctor works end to end', async () => {
   expect(out.text.includes('egm')).toBe(true)
   expect(out.text.includes('ghost-data')).toBe(true)
   expect(out.text.includes('gws-*  5 skills, ~')).toBe(true)
+})
+
+// ---- the side panel (these would have caught "nothing to show yet")
+const collect = () => {
+  const handlers: { event: string; filter?: any; fn: Function }[] = []
+  ;(register as any)((event: string, a: any, b?: any) => handlers.push(b ? { event, filter: a, fn: b } : { event, fn: a }))
+  return handlers
+}
+
+test('the pane /tool-config opens is a pane the render handler answers', async () => {
+  const H = 'C:\\h\\.claude\\'
+  const { $, opened } = fake({
+    [H + 'plugins\\installed_plugins.json']: JSON.stringify({ plugins: { 'tool-config@toolkit-config': [] } }),
+    'C:\\proj\\x': ''
+  }, 'C:\\proj')
+  const handlers = collect()
+  const open = handlers.find(h => h.filter?.command === 'tool-config')
+  const render = handlers.find(h => h.event === 'ui.render')
+  expect(open).toBeDefined()
+  expect(render).toBeDefined()
+
+  const out = await open!.fn($, {})
+  expect(out.text).toBe('Tool Config opened.')
+  expect(opened.length).toBe(1)
+  // the host draws the pane by asking the plugin whose name is the pane id
+  expect(opened[0]).toBe('tool-config')
+  const wanted = render!.filter?.requestId
+  expect(wanted === undefined || wanted === opened[0]).toBe(true)
+  expect(render!.filter?.component).toBe('Pane')
+})
+
+test('the panel draws something for every tab', async () => {
+  ;(globalThis as any).h = (type: unknown, props: unknown, ...kids: unknown[]) => ({ type, props, kids })
+  ;(globalThis as any).Fragment = 'Fragment'
+  const H = 'C:\\h\\.claude\\'
+  const { $ } = fake({
+    [H + 'plugins\\installed_plugins.json']: JSON.stringify({ plugins: { 'superpowers@claude-plugins-official': [], 'csharp-lsp@claude-plugins-official': [] } }),
+    [H + 'skills\\docx\\SKILL.md']: '---\ndescription: word docs\n---\n',
+    'C:\\h\\.claude-toolkit\\presets.json': JSON.stringify({ unity: { plugins: ['csharp-lsp'], skills: ['docx'], mcp: [] } }),
+    'C:\\proj\\x': ''
+  }, 'C:\\proj')
+  const render = collect().find(x => x.event === 'ui.render')!
+  const out: any = await render.fn($, { component: 'Pane', requestId: 'tool-config', props: {} })
+  expect(out).toBeDefined()
+  expect(out.type).toBe('Box')
+})
+
+test('the doctor counts this plugin\'s own marketplace as in use', async () => {
+  const H = 'C:\\h\\.claude\\'
+  const { $ } = fake({
+    [H + 'plugins\\installed_plugins.json']: JSON.stringify({ plugins: { 'tool-config@toolkit-config': [] } }),
+    [H + 'plugins\\marketplaces\\toolkit-config\\x']: '',
+    [H + 'plugins\\cache\\toolkit-config\\x']: '',
+    [H + 'plugins\\data\\tool-config-toolkit-config\\x']: ''
+  }, 'C:\\proj')
+  const doctor = collect().find(h => h.filter?.command === 'tool-config-doctor')!
+  const text: string = (await doctor.fn($, {})).text
+  expect(text.includes('Marketplaces with no installed plugin: none')).toBe(true)
+  expect(text.includes('Cache folders no installed plugin uses: none')).toBe(true)
+  expect(text.includes('Plugin data folders with no installed owner: none')).toBe(true)
 })

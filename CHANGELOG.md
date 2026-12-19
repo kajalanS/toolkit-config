@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.17.2 - The side panel draws
+
+- **The panel said "Nothing to show yet".** The pane was opened with the id `tool-config-v2`, but the host asks the plugin to draw the pane named after the plugin (`tool-config`), and the render handler only answered `-v2`. The pane id is now `tool-config`, as in the working project-toolkit this was forked from, and the render handler answers any pane this plugin is asked to draw.
+- `/tool-config-doctor` listed this plugin's own marketplace and cache as unused because it hid the plugin's own id. It no longer does.
+- `types/index.d.ts` is back, written the way the contract wants (augments `PluginState` on `claude-code`), which removes the state-key type warnings from `claude plugin validate`.
+- Tests: the pane the command opens must be one the render handler answers; every tab must draw; the doctor must count this plugin as installed. 27 logic tests in total.
+
 ## v0.17.1 - Fixes, duplicate plugins, workflows, doctor, cleanup CLI
 
 ### Fixes

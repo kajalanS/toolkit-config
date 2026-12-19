@@ -1,7 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { Register, EngineInterface } from 'claude-code'
 
-const PANE = 'tool-config-v2'
+// The pane id is the plugin name: the host asks the plugin of that name to draw it
+const PANE = 'tool-config'
 const ME = 'tool-config@'
 
 // Core state atoms
@@ -831,7 +832,7 @@ const runDoctor = async ($: $T): Promise<string> => {
   const base = join(p.cfg, 'plugins')
   const cfg = await config($)
   const inv = await inventory($, true)
-  const installed = Object.keys((await readJson($, join(base, 'installed_plugins.json'))).plugins ?? {}).filter(k => !k.startsWith(ME))
+  const installed = Object.keys((await readJson($, join(base, 'installed_plugins.json'))).plugins ?? {})
   const costs = await fileCosts($)
   const skillTokens: Record<string, number> = {}
   for (const n of inv.globalSkills) skillTokens[n] = costs['skill:' + n]?.tokens ?? 0
@@ -1063,7 +1064,7 @@ export const register: Register = on => {
     return { text: await runDoctor($) }
   })
 
-  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+  on('ui.render', { component: 'Pane' }, async ($, e) => {
     const { Box, Text, Button } = $.ui.resolve(e)
     await read($, tick)
     const kind = await read($, tab)

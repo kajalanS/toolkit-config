@@ -166,7 +166,7 @@ test('the panel shows each cost beside its item', async ($, on) => {
     return { value: [...kids].map(([name, kind]) => ({ name, kind, size: 0, mtimeMs: 0, isLink: false })) }
   })
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   expect((await ui.find({ type: 'Text', text: /\+hook$/ }))?.text).toBe(' · ~200 +hook')
@@ -187,7 +187,7 @@ test('a new user with no presets gets the panel straight away', async ($, on) =>
   const clock = mock.clock(on)
   await $.turn.start({ turnId: 't1', prompt: 'hi' } as never)
   await clock.advance(10)
-  expect(opened).toEqual(['tool-config-v2'])
+  expect(opened).toEqual(['tool-config'])
 })
 
 test('an unchosen folder shows the plugins that really load, and the first change keeps them', async ($, on) => {
@@ -204,7 +204,7 @@ test('an unchosen folder shows the plugins that really load, and the first chang
   on('fs.exists', () => ({ value: false }))
   on('ui.toast', () => ({ value: undefined }))
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   expect((await ui.find({ type: 'Text', text: /^ 1\/2$/ }))?.text).toBe(' 1/2')
@@ -230,7 +230,7 @@ test('a project file with a typo is left exactly as it was', async ($, on) => {
   on('ui.toast', () => ({ value: undefined }))
   on('session.usage', () => { throw new Error('none') })
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   await ui.press({ key: 'tab:mcp' })
@@ -252,7 +252,7 @@ test('a real worktree uses its main repo\'s choice', async ($, on) => {
   on('fs.list', () => { throw new Error('ENOENT') })
   on('fs.exists', (_, e) => ({ value: e.path in files }))
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   expect(!!(await ui.find({ type: 'Text', text: /from web$/ }))).toBe(true)
@@ -271,7 +271,7 @@ test('a folder that only claims to be a worktree does not get that repo\'s choic
   on('fs.list', () => { throw new Error('ENOENT') })
   on('fs.exists', (_, e) => ({ value: e.path in files }))
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   expect(!!(await ui.find({ type: 'Text', text: /from web$/ }))).toBe(false)
@@ -288,7 +288,7 @@ test('a .git file cannot make the toolkit read a network or odd path', async ($,
   on('fs.list', () => { throw new Error('ENOENT') })
   on('fs.exists', (_, e) => ({ value: e.path === 'C:\\dl\\.git' }))
   const ui = await $.ui.mount({
-    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config-v2', surface: 'desktop',
+    plugin: 'tool-config', component: 'Pane', requestId: 'tool-config', surface: 'desktop',
     props: { title: 'Toolkit', isFocused: false, bodyColumns: 40, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
   })
   expect(reads).toContain('C:\\dl\\.git')

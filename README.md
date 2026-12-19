@@ -95,6 +95,10 @@ claude plugin install tool-config@toolkit-config
 ```
 `claude plugin install .` does not work: it looks the name up in your configured marketplaces and finds nothing.
 
+In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** (a GitHub `owner/repo` or a local folder path), then **Add plugin** and pick `tool-config`.
+
+After updating the files, run `/reload-plugins`. If the panel still says "Nothing to show yet", the old copy is cached: remove the plugin and the marketplace, add them again, and start a new chat.
+
 ## Development
 
 ```bash
@@ -120,6 +124,7 @@ When items are enabled:
 
 ## Version History
 
+- **v0.17.2**: the side panel draws (pane id now matches the plugin name)
 - **v0.17.1**: fixes (plugin did not load), duplicate-plugin handling, workflows, doctor, presets, cleanup CLI
 - **v0.16.0**: AI suggestions, preset rename, improved error handling, enhanced UX
 - **v0.15.3**: Original implementation with three-state toggle
