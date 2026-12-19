@@ -1,0 +1,11 @@
+{
+  "description": "Security review pass on any project",
+  "plugins": [
+    "claude-security"
+  ],
+  "skills": [
+    "security-audit",
+    "project-auditor-fixes"
+  ],
+  "mcp": []
+}

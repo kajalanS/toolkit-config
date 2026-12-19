@@ -1,0 +1,21 @@
+{
+  "description": "Next.js / React web app",
+  "plugins": [
+    "ui-ux-pro-max-skill"
+  ],
+  "skills": [
+    "frontend-design",
+    "web-design-guidelines",
+    "accessibility",
+    "next-best-practices",
+    "next-cache-components",
+    "vercel-react-best-practices",
+    "vercel-composition-patterns",
+    "shadcn",
+    "seo",
+    "ui-test",
+    "turborepo",
+    "agent-browser"
+  ],
+  "mcp": []
+}

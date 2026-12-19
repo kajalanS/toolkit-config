@@ -13,6 +13,12 @@ This document provides structured guidance for configuring Claude Code skills, M
 
 ---
 
+## Ready-made presets (v0.17)
+
+`presets/` holds `core`, `unity`, `dotnet`, `web-next`, `node-backend`, `research` and `security`. `core` is installed as the always-on defaults; the rest appear in the Presets tab. Install with `node scripts/toolkit.mjs presets --apply`. Presets can name plugins without a marketplace (`superpowers`).
+
+---
+
 ## Workflow Categories
 
 ### Planning & Design

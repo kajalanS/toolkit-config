@@ -1,0 +1,20 @@
+{
+  "description": "Unity game project (NUnit for the Unity Test Framework)",
+  "plugins": [
+    "unity-agent-plugin",
+    "csharp-lsp"
+  ],
+  "skills": [
+    "unity-pipeline",
+    "localize-unity-project",
+    "manage-cloud-build",
+    "fix-3d-physics-collisions",
+    "build-multiplayer-game",
+    "create-xr",
+    "csharp-docs",
+    "csharp-async",
+    "csharp-nunit",
+    "project-auditor-fixes"
+  ],
+  "mcp": []
+}

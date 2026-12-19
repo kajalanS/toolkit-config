@@ -21,6 +21,39 @@ Save and load configurations as presets:
 - Stored in `~/.claude-toolkit/presets.json`
 - Includes plugins, skills, and MCP server selections
 
+### Duplicate plugin handling (v0.17)
+If the same plugin is installed from two marketplaces (for example `superpowers@claude-plugins-official` and `superpowers@inline`), only the best copy is offered and the others are forced off in every configured project. The official marketplace wins, then other named ones, then `inline`. Change the order or turn this off in `~/.claude-toolkit/config.json`:
+```json
+{ "preferMarketplaces": ["claude-plugins-official"], "dedupePlugins": true, "workflowHints": true }
+```
+Presets may list plugins by bare name (`"superpowers"`); they are resolved to the installed copy when used, so one preset file works on every machine.
+
+### Workflows (v0.17)
+Presets tab > Workflows adds the plugins a kind of task needs (brainstorming, implementation, research, review, debug). When a message clearly belongs to one and its plugins are off here, a one-line hint appears. Plugins only load in a new chat, so keep the ones you always want (for example `superpowers`) in the `core` defaults and the hint stays quiet.
+
+### Doctor (v0.17)
+`/tool-config-doctor` is a read-only report: duplicate plugins, stale `cache/temp_git_*` clones, marketplaces with no installed plugin, cache and data folders nothing owns, and skill bundles by prefix (`gws-*`, `recipe-*`) with their token cost.
+
+## Cleanup CLI
+
+Zero dependencies, Node 18+. Everything is a dry run until you add `--apply`.
+
+```
+node scripts/toolkit.mjs audit             # what is wrong, changes nothing
+node scripts/toolkit.mjs presets --apply   # install presets/ and the always-on core set
+node scripts/toolkit.mjs skills  --apply   # park unused skill bundles (nothing is deleted)
+node scripts/toolkit.mjs restore --apply   # undo the last skills run
+node scripts/toolkit.mjs prune   --apply   # remove stale cache/temp_git_* (close Claude Code first)
+node scripts/toolkit.mjs routing --apply   # add the skill-routing block to ~/.claude/CLAUDE.md
+node scripts/toolkit.mjs all     --apply   # presets, skills, prune, routing
+```
+
+`skills` sends `gws-*`, `recipe-*`, `persona-*` and a few niche skills to `~/.claude/skills-archive`, and moves stack skills (C#, Node, Next, Prisma, Unity) to `~/.claude-toolkit/skills-library`, which is where `/tool-config` links them per project. Override the lists in `~/.claude-toolkit/skills-plan.json` (keys: `keep`, `archivePrefixes`, `archiveNames`, `libraryPrefixes`, `libraryNames`).
+
+Shipped presets (`presets/`): `core` (always on), `unity`, `dotnet`, `web-next`, `node-backend`, `research`, `security`. Edit them to match your setup before installing.
+
+See [docs/cleanup-guide.md](docs/cleanup-guide.md) for what is safe to delete in `~/.claude/plugins`.
+
 ## File Outputs
 
 When applied, this plugin writes:
@@ -60,12 +93,16 @@ claude plugin install ./path/to/tool-config
 ## Development
 
 ```bash
-# Validate the plugin
-claude plugin validate .
+npm install        # dev tools only (vitest, typescript)
+npm test           # logic tests (vitest) + CLI tests (node:test)
+npm run typecheck  # strict tsc on hooks/register.tsx
 
-# Run tests
-claude plugin test .
+# inside Claude Code
+claude plugin validate .
+claude plugin test .   # runs hooks/toolkit.test.ts in the real plugin harness
 ```
+
+`hooks/logic.test.ts` runs anywhere and covers the pure logic. `hooks/toolkit.test.ts` needs the Claude Code harness.
 
 ## Architecture
 
@@ -80,6 +117,7 @@ When items are enabled:
 
 ## Version History
 
+- **v0.17.0**: fixes (plugin did not load), duplicate-plugin handling, workflows, doctor, presets, cleanup CLI
 - **v0.16.0**: AI suggestions, preset rename, improved error handling, enhanced UX
 - **v0.15.3**: Original implementation with three-state toggle
 

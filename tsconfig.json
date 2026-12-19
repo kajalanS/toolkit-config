@@ -1,3 +1,27 @@
 {
-  "extends": "./.claude-plugin/types/tsconfig.json"
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ES2022"
+    ],
+    "types": [],
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment"
+  },
+  "include": [
+    "hooks/**/*.ts",
+    "hooks/**/*.tsx",
+    "types/**/*.d.ts"
+  ],
+  "exclude": [
+    "hooks/toolkit.test.ts",
+    "hooks/logic.test.ts",
+    "node_modules"
+  ]
 }

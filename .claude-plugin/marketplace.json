@@ -1,6 +1,6 @@
 {
   "name": "tool-config",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Enhanced project-specific tool selection for plugins, skills, and MCP servers with improved UX and token cost estimation",
   "repository": "https://github.com/kajalanS/toolkit-config",
   "author": "Kajalan",

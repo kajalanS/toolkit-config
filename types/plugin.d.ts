@@ -1,6 +1,11 @@
 declare module 'claude-code' {
+  export interface On {
+    (event: string, handler: EventHandler): void
+    (event: string, filter: Record<string, any>, handler: EventHandler): void
+  }
+
   export interface Register {
-    (on: EventHandler): void
+    (on: On): void
   }
 
   export interface EngineInterface {
@@ -12,15 +17,15 @@ declare module 'claude-code' {
     command: CommandRegistry
     mcp: McpRegistry
     process: Process
-    ui: UI
   }
 
-  export type EventHandler = ($, e: any, next: () => Promise<any>) => Promise<any>
+  export type EventHandler = ($: EngineInterface, e: any, next: (e?: any) => Promise<any>) => Promise<any> | any
 
   export interface UI {
     open(specs: UIOpenSpec): Promise<{ isPlaced: boolean }>
     ask(question: string, options: AskOptions): Promise<string>
     toast(message: string): void
+    invalidate(name: string): void
     resolve(e: any): Record<string, any>
   }
 
@@ -104,6 +109,6 @@ declare module 'claude-code' {
   }
 
   export function atom<K extends string, V>(opts: { plugin: string; key: K }, defaultValue?: V): Atom<V>
-  export function read(A: Atom<any>): Promise<any>
-  export function update(A: Atom<any>, key: string | number, setValue: any): void
+  export function read<V>($: EngineInterface, A: Atom<V>): Promise<V>
+  export function update<V>($: EngineInterface, A: Atom<V>, fn: (prev: V) => V): void
 }

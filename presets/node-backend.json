@@ -1,0 +1,16 @@
+{
+  "description": "Node.js API service",
+  "plugins": [],
+  "skills": [
+    "nodejs-backend-patterns",
+    "nodejs-best-practices",
+    "hono",
+    "prisma-cli",
+    "prisma-client-api",
+    "prisma-database-setup",
+    "better-auth-best-practices",
+    "security-audit",
+    "project-auditor-fixes"
+  ],
+  "mcp": []
+}

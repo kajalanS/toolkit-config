@@ -1,0 +1,12 @@
+{
+  "description": "Academic or note-based research work",
+  "plugins": [
+    "lmbad0202-academic-research-skills",
+    "obsidian-skills"
+  ],
+  "skills": [
+    "doc-coauthoring",
+    "pdf-reading"
+  ],
+  "mcp": []
+}

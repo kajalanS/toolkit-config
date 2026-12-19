@@ -13,7 +13,7 @@ declare module 'tool-config' {
     presets?: string[]
     metadata?: {
       created: number
-      lastModified: number
+      lastModified?: number
       description?: string
     }
   }

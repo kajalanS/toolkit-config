@@ -1,0 +1,14 @@
+{
+  "description": "C#/.NET application or library (xUnit)",
+  "plugins": [
+    "csharp-lsp"
+  ],
+  "skills": [
+    "csharp-docs",
+    "csharp-async",
+    "csharp-xunit",
+    "project-auditor-fixes",
+    "security-audit"
+  ],
+  "mcp": []
+}

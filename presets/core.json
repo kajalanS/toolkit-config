@@ -1,0 +1,22 @@
+{
+  "description": "Always on in every project (installed as defaults.json, not as a preset)",
+  "plugins": [
+    "superpowers",
+    "context7",
+    "claude-mem",
+    "context-mode"
+  ],
+  "skills": [
+    "find-skills",
+    "skill-creator",
+    "file-reading",
+    "pdf-reading",
+    "docx",
+    "pdf",
+    "pptx",
+    "xlsx",
+    "explain-code",
+    "doc-coauthoring"
+  ],
+  "mcp": []
+}

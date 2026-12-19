@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.17.0 - Fixes, duplicate plugins, workflows, doctor, cleanup CLI
+
+### Fixes
+- **The plugin could not load.** `register.tsx` had three one-line `if ... else` statements and an unclosed array that were syntax errors.
+- Three-state toggle crashed for MCP rows (it looked up `mcps` instead of `mcp`).
+- "Save this folder as a preset" called `.flat()` on a Promise.
+- `merge()` rejected partial choices and always added empty `presets` and a new `created` timestamp.
+- `suggestPreset()` returned two different shapes; callers read `.applied` from the wrong one.
+- Project detection: Unity is now checked first, `dart` no longer crashes, `package.json` reads dependencies and devDependencies together, Android/iOS no longer recommend C# skills.
+- The old workflow suggester matched substrings, let "research" shadow "review", never ran, and stored plugin-namespaced names where only skill folder names count.
+- Toggle toast branch that could never run; `applyNow` reported `unknown` instead of the server name.
+- `tsconfig.json` extended a file that does not exist; type declarations now match how the runtime is called.
+- Tests imported 12 helpers that were not exported and used the old `project-toolkit` ids.
+
+### New
+- Duplicate plugin handling and bare-name plugin resolution in presets
+- Workflows (Presets tab) and a quiet one-line hint when a message matches one
+- `/tool-config-doctor` read-only report
+- `presets/` (core, unity, dotnet, web-next, node-backend, research, security)
+- `scripts/toolkit.mjs` cleanup CLI (audit, presets, skills, restore, prune, routing)
+- `routing/CLAUDE.routing.md`, `docs/cleanup-guide.md`
+- `hooks/logic.test.ts` (23 tests) and `scripts/toolkit.test.mjs` (11 tests)
+
 ## v0.16.0 - Enhanced Tool Config
 
 ### New Features
