@@ -558,7 +558,7 @@ export const projectRecommendations: Record<ProjectType, ProjectRecommendations>
   unity: {
     skills: ['unity-ui', 'unity-pipeline', 'unity-asset-transformer-toolkit', 'localize-unity-project', 'manage-cloud-build', 'csharp-docs', 'csharp-async', 'csharp-nunit'],
     mcp: [],
-    plugins: ['unity-agent-plugin', 'csharp-lsp'],
+    plugins: ['unity', 'csharp-lsp'], // plugin "unity" from the unity-agent-plugin marketplace,
     description: 'Unity game project'
   },
   nextjs: { skills: ['next-best-practices', 'next-cache-components', 'frontend-design', 'shadcn'], mcp: [], plugins: [], description: 'Next.js application' },

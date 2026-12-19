@@ -1,7 +1,7 @@
 {
   "description": "Unity game project (NUnit for the Unity Test Framework)",
   "plugins": [
-    "unity-agent-plugin",
+    "unity",
     "csharp-lsp"
   ],
   "skills": [

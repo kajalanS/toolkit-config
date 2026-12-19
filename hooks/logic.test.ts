@@ -15,7 +15,7 @@ const INSTALLED = [
   'remember@claude-plugins-official', 'remember@inline',
   'claude-mem@thedotmack', 'claude-mem@inline',
   'csharp-lsp@claude-plugins-official', 'dinoctor@dinoctor',
-  'unity-agent-plugin@unity-agent-plugin', 'context-mode@context-mode',
+  'unity@unity-agent-plugin', 'context-mode@context-mode',
   'claude-security-plugin@anthropic-plugin-directory'
 ]
 const NO_INLINE = INSTALLED.filter(i => !i.endsWith('@inline'))
@@ -365,4 +365,14 @@ test('the doctor counts this plugin\'s own marketplace as in use', async () => {
   expect(text.includes('Marketplaces with no installed plugin: none')).toBe(true)
   expect(text.includes('Cache folders no installed plugin uses: none')).toBe(true)
   expect(text.includes('Plugin data folders with no installed owner: none')).toBe(true)
+})
+
+test('the unity preset finds the unity plugin, and you choose which copy wins', () => {
+  const both = ['unity@claude-plugins-official', 'unity@unity-agent-plugin', 'csharp-lsp@claude-plugins-official']
+  expect(resolvePluginIds(both, ['unity', 'csharp-lsp'])).toEqual(['unity@claude-plugins-official', 'csharp-lsp@claude-plugins-official'])
+  expect(resolvePluginIds(both, ['unity', 'csharp-lsp'], ['unity-agent-plugin', 'claude-plugins-official']))
+    .toEqual(['unity@unity-agent-plugin', 'csharp-lsp@claude-plugins-official'])
+  expect(duplicateLosers(both, ['unity-agent-plugin', 'claude-plugins-official'])).toEqual(['unity@claude-plugins-official'])
+  // the old name matches nothing, which is how the preset silently lost the plugin
+  expect(resolvePluginIds(both, ['unity-agent-plugin'])).toEqual([])
 })

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.17.3 - Unity preset
+
+- The `unity` preset and the Unity project recommendation named a plugin `unity-agent-plugin`; the plugin is called `unity` (from the `unity-agent-plugin` marketplace), so it was silently skipped. Fixed, with a test.
+- README: how to choose which copy wins when two marketplaces ship a plugin with the same name.
+
 ## v0.17.2 - The side panel draws
 
 - **The panel said "Nothing to show yet".** The pane was opened with the id `tool-config-v2`, but the host asks the plugin to draw the pane named after the plugin (`tool-config`), and the render handler only answered `-v2`. The pane id is now `tool-config`, as in the working project-toolkit this was forked from, and the render handler answers any pane this plugin is asked to draw.

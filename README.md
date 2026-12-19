@@ -26,6 +26,8 @@ If the same plugin is installed from two marketplaces (for example `superpowers@
 ```json
 { "preferMarketplaces": ["claude-plugins-official"], "dedupePlugins": true, "workflowHints": true }
 ```
+Two different plugins can share a name (for example `unity@claude-plugins-official` and `unity@unity-agent-plugin`). The doctor and the duplicate handling cannot tell, so check before you uninstall, and put the marketplace you want first in `preferMarketplaces`.
+
 Presets may list plugins by bare name (`"superpowers"`); they are resolved to the installed copy when used, so one preset file works on every machine.
 
 ### Workflows (v0.17)
@@ -124,6 +126,7 @@ When items are enabled:
 
 ## Version History
 
+- **v0.17.3**: Unity preset names the right plugin
 - **v0.17.2**: the side panel draws (pane id now matches the plugin name)
 - **v0.17.1**: fixes (plugin did not load), duplicate-plugin handling, workflows, doctor, presets, cleanup CLI
 - **v0.16.0**: AI suggestions, preset rename, improved error handling, enhanced UX

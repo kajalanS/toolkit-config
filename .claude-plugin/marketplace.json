@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Per-project plugin, skill and MCP selection for Claude Code",
-    "version": "0.17.2"
+    "version": "0.17.3"
   },
   "plugins": [
     {
       "name": "tool-config",
       "source": "./",
-      "version": "0.17.2",
+      "version": "0.17.3",
       "description": "Enhanced project-specific tool selection for plugins, skills, and MCP servers with improved UX and token cost estimation",
       "author": {
         "name": "Kajalan",
