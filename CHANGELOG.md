@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.17.0 - Fixes, duplicate plugins, workflows, doctor, cleanup CLI
+## v0.17.1 - Fixes, duplicate plugins, workflows, doctor, cleanup CLI
 
 ### Fixes
 - **The plugin could not load.** `register.tsx` had three one-line `if ... else` statements and an unclosed array that were syntax errors.
@@ -14,6 +14,11 @@
 - `tsconfig.json` extended a file that does not exist; type declarations now match how the runtime is called.
 - Tests imported 12 helpers that were not exported and used the old `project-toolkit` ids.
 
+- `claude plugin validate` errors: `marketplace.json` had no `owner` or `plugins` (so the plugin could not be installed), and `plugin.json` `types` augmented a module other than `claude-code`. The manifests are now valid and `types/index.d.ts` is gone.
+- `turn.start` carries `text`, not `prompt`; the workflow hint now reads the right field.
+- Five tests in `toolkit.test.ts` passed the harness engine into functions that need a full engine; they now live in `logic.test.ts` with a fake engine.
+- Install instructions (`claude plugin install .` cannot work; use the marketplace).
+
 ### New
 - Duplicate plugin handling and bare-name plugin resolution in presets
 - Workflows (Presets tab) and a quiet one-line hint when a message matches one
@@ -21,7 +26,7 @@
 - `presets/` (core, unity, dotnet, web-next, node-backend, research, security)
 - `scripts/toolkit.mjs` cleanup CLI (audit, presets, skills, restore, prune, routing)
 - `routing/CLAUDE.routing.md`, `docs/cleanup-guide.md`
-- `hooks/logic.test.ts` (23 tests) and `scripts/toolkit.test.mjs` (11 tests)
+- `hooks/logic.test.ts` (24 tests, runs in the plugin harness) and `scripts/toolkit.test.mjs` (11 tests)
 
 ## v0.16.0 - Enhanced Tool Config
 

@@ -592,7 +592,8 @@ export const classifyProject = (files: Set<string>, text: { pubspec?: string; pa
 export const detectProjectType = async ($: $T): Promise<ProjectType> => {
   const root = (await paths($)).root
   try {
-    const top = (await $.fs.list(root).catch(() => [])).map(f => f.name)
+    let top: string[] = []
+    try { top = (await $.fs.list(root)).map(f => f.name) } catch { /* unreadable folder: fall back to probing */ }
     const files = new Set(top)
     for (const probe of ['pubspec.yaml', 'package.json', 'build.gradle', 'build.gradle.kts', 'settings.gradle', 'Podfile', 'Cargo.toml', 'go.mod', 'requirements.txt', 'setup.py', 'pyproject.toml'])
       if (!files.has(probe) && (await $.fs.exists(join(root, probe)))) files.add(probe)
@@ -973,6 +974,17 @@ const rowsFor = async ($: $T, c: Choice, d: Choice): Promise<Row[]> => {
 }
 
 // UI rendering
+// Forget everything read from disk (tests build a fresh fake machine per test)
+export const resetCaches = () => {
+  P = undefined
+  choices = undefined
+  configP = undefined
+  candidatesP = undefined
+  known = undefined
+  costsP = undefined
+  seenRoot = undefined
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({ name: 'tool-config', description: 'Pick plugins, skills and MCP servers for this project' })
@@ -990,7 +1002,7 @@ export const register: Register = on => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
       followSoon($)
-      hintWorkflow($, e.prompt).catch(() => { /* hints are optional */ })
+      hintWorkflow($, e.text).catch(() => { /* hints are optional */ })
     }
     return next(e)
   })
@@ -1127,6 +1139,7 @@ export const register: Register = on => {
           <Box flexDirection="column" marginTop={1}>
             {names.length ? names.map((n, i) => {
               const pc = ps[n]
+              if (!pc) return null
               return (
                 <Box key={'preset:' + n} flexDirection="row" alignItems="center" marginBottom={0.5}>
                   <Button plain autoFocus={!dirty && i === 0 ? true : undefined} onPress={() => press(n)} style={{ flex: 1 }}>

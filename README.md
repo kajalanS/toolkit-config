@@ -80,29 +80,32 @@ Open the tool config panel to configure project settings.
 
 ## Installation
 
-Install from GitHub:
+Plugins install from a marketplace, and this repo is one (`.claude-plugin/marketplace.json`).
+
+From GitHub, inside Claude Code:
 ```
-/plugin install tool-config --marketplace kajalanS/toolkit-config
+/plugin marketplace add kajalanS/toolkit-config
+/plugin install tool-config@toolkit-config
 ```
 
-Or manually by cloning the repo and running:
+From a local clone (for example while developing):
 ```
-claude plugin install ./path/to/tool-config
+claude plugin marketplace add C:\path\to\toolkit-config
+claude plugin install tool-config@toolkit-config
 ```
+`claude plugin install .` does not work: it looks the name up in your configured marketplaces and finds nothing.
 
 ## Development
 
 ```bash
-npm install        # dev tools only (vitest, typescript)
-npm test           # logic tests (vitest) + CLI tests (node:test)
-npm run typecheck  # strict tsc on hooks/register.tsx
-
-# inside Claude Code
-claude plugin validate .
-claude plugin test .   # runs hooks/toolkit.test.ts in the real plugin harness
+claude plugin validate .         # checks both manifests and type-checks the hooks against the real contract
+claude plugin test .             # runs hooks/*.test.ts in the plugin harness
+node scripts/toolkit.test.mjs    # tests for the cleanup CLI (plain Node)
+npm test                         # the two test commands above
+npm run typecheck                # rough local check only; `validate` is the real one
 ```
 
-`hooks/logic.test.ts` runs anywhere and covers the pure logic. `hooks/toolkit.test.ts` needs the Claude Code harness.
+Hook code may import only relative files and `claude-code`, so test tooling such as vitest cannot live in `hooks/`.
 
 ## Architecture
 
@@ -117,7 +120,7 @@ When items are enabled:
 
 ## Version History
 
-- **v0.17.0**: fixes (plugin did not load), duplicate-plugin handling, workflows, doctor, presets, cleanup CLI
+- **v0.17.1**: fixes (plugin did not load), duplicate-plugin handling, workflows, doctor, presets, cleanup CLI
 - **v0.16.0**: AI suggestions, preset rename, improved error handling, enhanced UX
 - **v0.15.3**: Original implementation with three-state toggle
 

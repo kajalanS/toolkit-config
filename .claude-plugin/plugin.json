@@ -1,7 +1,11 @@
 {
   "name": "tool-config",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "description": "Enhanced project-specific tool selection for plugins, skills, and MCP servers with improved UX and token cost estimation",
-  "license": "MIT",
-  "types": "./types/index.d.ts"
+  "author": {
+    "name": "Kajalan",
+    "url": "https://github.com/kajalanS"
+  },
+  "repository": "https://github.com/kajalanS/toolkit-config",
+  "license": "MIT"
 }

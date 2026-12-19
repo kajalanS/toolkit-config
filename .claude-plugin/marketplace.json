@@ -1,8 +1,33 @@
 {
-  "name": "tool-config",
-  "version": "0.17.0",
-  "description": "Enhanced project-specific tool selection for plugins, skills, and MCP servers with improved UX and token cost estimation",
-  "repository": "https://github.com/kajalanS/toolkit-config",
-  "author": "Kajalan",
-  "license": "MIT"
+  "name": "toolkit-config",
+  "owner": {
+    "name": "Kajalan",
+    "url": "https://github.com/kajalanS"
+  },
+  "metadata": {
+    "description": "Per-project plugin, skill and MCP selection for Claude Code",
+    "version": "0.17.1"
+  },
+  "plugins": [
+    {
+      "name": "tool-config",
+      "source": "./",
+      "version": "0.17.1",
+      "description": "Enhanced project-specific tool selection for plugins, skills, and MCP servers with improved UX and token cost estimation",
+      "author": {
+        "name": "Kajalan",
+        "url": "https://github.com/kajalanS"
+      },
+      "repository": "https://github.com/kajalanS/toolkit-config",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "plugins",
+        "skills",
+        "mcp",
+        "tokens",
+        "presets"
+      ]
+    }
+  ]
 }

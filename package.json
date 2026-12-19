@@ -1,17 +1,16 @@
 {
   "name": "toolkit-config",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "private": true,
   "type": "module",
-  "description": "Dev tooling for the tool-config Claude Code plugin (tests and typecheck only; the plugin itself has no dependencies)",
+  "description": "Dev tooling for the tool-config Claude Code plugin (typecheck only; the plugin itself has no dependencies)",
   "scripts": {
-    "test": "vitest run && node scripts/toolkit.test.mjs",
-    "test:logic": "vitest run",
+    "test": "claude plugin test . && node scripts/toolkit.test.mjs",
     "test:cli": "node scripts/toolkit.test.mjs",
+    "validate": "claude plugin validate .",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "typescript": ">=5.6.0",
-    "vitest": ">=2.1.0"
+    "typescript": ">=5.6.0"
   }
 }
